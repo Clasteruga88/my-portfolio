@@ -92,7 +92,7 @@
       object-fit: cover;
       border: 1px solid var(--border);
     }
-    .brand__name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+    .brand__name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand__role { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); }
     .topbar__right { display: flex; align-items: center; gap: 10px; }
     .iconlink {
@@ -416,9 +416,29 @@
       .brand__role { display: none; }
       .topbar__right .btn span { display: none; }
     }
+    @media (max-width: 640px) {
+      .topbar__inner { padding: 10px 16px; gap: 8px; }
+      .topbar__right { gap: 7px; }
+      .topbar__right .social { display: none; }
+      .iconlink { width: 34px; height: 34px; }
+      .topbar .btn { padding: 8px 13px; }
+      .brand img { width: 34px; height: 34px; }
+      .wrap { padding: 0 18px; }
+      .hero { padding: 48px 0 28px; }
+      section.block { padding: 40px 0; }
+      .block__head { margin-bottom: 22px; }
+    }
     @media (max-width: 480px) {
-      .kpis { grid-template-columns: 1fr 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi { padding: 16px 14px; }
+      .kpi__num { font-size: 2rem; }
       .contact { padding: 30px 20px; }
+      .hero__cta { flex-direction: column; align-items: stretch; }
+      .hero__cta .btn { justify-content: center; }
+      .dash-ratio { aspect-ratio: 3 / 4; }
+    }
+    @media (max-width: 380px) {
+      .cv-full { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -487,11 +507,11 @@
         </div>
       </div>
       <div class="topbar__right">
-        <a class="iconlink" href="mailto:Clasteruga@gmail.com" title="Email" aria-label="Email">✉</a>
-        <a class="iconlink" href="https://www.linkedin.com/in/clasteruga/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">in</a>
-        <a class="iconlink" href="https://t.me/x_Hummer_x" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">✈</a>
+        <a class="iconlink social" href="mailto:Clasteruga@gmail.com" title="Email" aria-label="Email">✉</a>
+        <a class="iconlink social" href="https://www.linkedin.com/in/clasteruga/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">in</a>
+        <a class="iconlink social" href="https://t.me/x_Hummer_x" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">✈</a>
         <button class="iconlink" id="theme-toggle" type="button" title="Toggle light / dark" aria-label="Toggle light or dark theme">☾</button>
-        <a class="btn btn--primary" href="https://github.com/Clasteruga88/my-portfolio/raw/main/docs/EResume.pdf" download>Download CV<span></span></a>
+        <a class="btn btn--primary" href="https://github.com/Clasteruga88/my-portfolio/raw/main/docs/EResume.pdf" download><span class="cv-full">Download </span>CV</a>
       </div>
     </div>
   </div>
